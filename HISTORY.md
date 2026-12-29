@@ -5,3 +5,5 @@
 261229 14:58 | index.html | +i18n switcher (IT/ES/EN) | ✓
 
 261229 14:59 | index.html | +projects categories & BedCraftMC website (bedcraftmc.gamer.gd) | ✓
+
+261229 15:01 | index.html | +link bedcraftmc.gamer.gd in BedCraftMC card & experience | ✓
