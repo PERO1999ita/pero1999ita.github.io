@@ -49,7 +49,7 @@ All visual assets, graphic elements, illustrations, logos, and media files conta
 
 1. **No Impersonation or Cloned Identity**: You are strictly prohibited from copying this portfolio's bio, developer alias (**PERO1999**), project claims, or experience history to falsely represent yourself or mislead third parties.
 2. **Server & Ecosystem Attribution**:
-   - **BedCraftMC**, **LunarMC**, and **Solarium Productions** names, custom graphics, game modes, and proprietary plugin architectures remain the exclusive property of their respective creators.
+   - **BedCraftMC**, **Solarium Productions** names, custom graphics, game modes, and proprietary plugin architectures remain the exclusive property of their respective creators.
    - **Minecraft** is a registered trademark of **Mojang AB / Microsoft Corporation**. This project and its associated portfolio are independent creations and are not affiliated with, endorsed by, or sponsored by Mojang AB or Microsoft.
 
 ---
