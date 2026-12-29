@@ -13,3 +13,5 @@
 261229 15:04 | index.html | -React & Next.js from Frontend skills | ✓
 
 261229 15:05 | index.html | -Three.js from Frontend skills | ✓
+
+261229 15:07 | SECURITY.md | +Security Architecture & Audit Status (2026-12-29) | ✓

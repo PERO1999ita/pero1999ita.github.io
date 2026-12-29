@@ -41,6 +41,19 @@ We value coordinated vulnerability disclosure. If you discover a vulnerability, 
 
 ---
 
+## Security Architecture & Audit Status
+
+*Last verified: 2026-12-29*
+
+- **Zero-Dependency Static Stack**: Pure vanilla HTML5, CSS3, and JavaScript hosted on GitHub Pages. No backend runtimes (PHP, Node.js, Apache, NGINX, JVM), no package managers, and no third-party CDN scripts.
+- **CVE Exposure**: Server-side runtime CVEs (e.g. PHP, Apache, NGINX, OpenJDK) are **N/A** for this repository's static deployment.
+- **Client-Side Hardening**:
+  - `textContent` used for dynamic GitHub API counters (`#stat-*`); static dictionary-only `translations` for i18n (`IT` / `ES` / `EN`).
+  - All external links use `https://` with `rel="noopener noreferrer"`.
+  - Zero inline CSS styles (`no-inline-styles` compliant) and zero secrets or credentials in repository files.
+
+---
+
 ## Response Timeline & Commitment
 
 - **Initial Triage**: Within 24–48 hours.
