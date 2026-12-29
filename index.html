@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PERO1999 | SysAdmin &amp; Software Developer</title>
     <link rel="icon" type="image/jpeg" href="assets/avatar.jpg">
-    <meta name="description" content="Official personal portfolio of PERO1999 - SysAdmin &amp; Software Developer. Server architecture, Minecraft network ecosystems (BedCraftMC), and modern web engineering.">
+    <meta name="description"
+        content="Official personal portfolio of PERO1999 - SysAdmin &amp; Software Developer. Server architecture, Minecraft network ecosystems (BedCraftMC), and modern web engineering.">
     <meta property="og:title" content="PERO1999 | SysAdmin &amp; Software Developer">
-    <meta property="og:description" content="Passionate systems administrator and software developer specializing in high-performance server architectures, custom Minecraft network ecosystems (BedCraftMC), and modern web engineering.">
+    <meta property="og:description"
+        content="Passionate systems administrator and software developer specializing in high-performance server architectures, custom Minecraft network ecosystems (BedCraftMC), and modern web engineering.">
     <meta property="og:image" content="assets/avatar.jpg">
     <meta property="og:url" content="https://pero1999ita.github.io/">
     <style>
         /* --- DESIGN SYSTEM & THEME TOKENS --- */
-        :root, [data-theme="dark"] {
+        :root,
+        [data-theme="dark"] {
             --bg-primary: #0a0f1d;
             --bg-secondary: #111827;
             --text-primary: #f8fafc;
@@ -275,6 +279,42 @@
             background: var(--accent-light);
         }
 
+        /* --- LANGUAGE SWITCHER --- */
+        .lang-switcher {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.3rem;
+            padding: 0.3rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .lang-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: none;
+            border-radius: 8px;
+            padding: 0.45rem 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.03em;
+        }
+
+        .lang-btn:hover {
+            color: var(--text-primary);
+            background: var(--accent-light);
+        }
+
+        .lang-btn.active {
+            background: var(--accent-emerald);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
         /* --- THEME TOGGLE BUTTON --- */
         .theme-toggle-btn {
             display: inline-flex;
@@ -301,7 +341,8 @@
             transform: translateY(-2px);
         }
 
-        .theme-icon-sun, .theme-icon-moon {
+        .theme-icon-sun,
+        .theme-icon-moon {
             width: 18px;
             height: 18px;
             flex-shrink: 0;
@@ -312,6 +353,7 @@
         [data-theme="dark"] .theme-icon-sun {
             display: none;
         }
+
         [data-theme="dark"] .theme-icon-moon {
             display: inline-block;
             color: #fbbf24;
@@ -321,6 +363,7 @@
             display: inline-block;
             color: #f59e0b;
         }
+
         [data-theme="light"] .theme-icon-moon {
             display: none;
         }
@@ -623,7 +666,7 @@
             font-weight: 500;
             font-size: 0.95rem;
             border: 1px solid var(--glass-border);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
             transition: var(--transition-smooth);
         }
 
@@ -635,6 +678,22 @@
         }
 
         /* --- FEATURED PROJECTS --- */
+        .projects-category {
+            margin-bottom: 2.5rem;
+        }
+
+        .projects-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .projects-category-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -646,7 +705,7 @@
             border: 1px solid var(--glass-border);
             border-radius: 20px;
             padding: 1.75rem 2rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
             transition: var(--transition-smooth);
             display: flex;
             flex-direction: column;
@@ -779,6 +838,16 @@
             font-size: 0.95rem;
             line-height: 1.6;
             margin: 0;
+        }
+
+        .project-desc a {
+            color: var(--accent-emerald);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .project-desc a:hover {
+            text-decoration: underline;
         }
 
         .project-tags-row {
@@ -959,8 +1028,31 @@
                 background: var(--mobile-sidebar-bg);
             }
 
-            .brand, .sidebar-footer {
+            .brand,
+            .sidebar-social-link,
+            .copyright {
                 display: none;
+            }
+
+            .sidebar-footer {
+                display: contents;
+            }
+
+            .lang-switcher {
+                position: fixed;
+                top: 1rem;
+                left: 1.25rem;
+                width: auto;
+                z-index: 200;
+                background: var(--glass-bg);
+                -webkit-backdrop-filter: blur(16px);
+                backdrop-filter: blur(16px);
+                box-shadow: var(--glass-shadow);
+            }
+
+            .lang-btn {
+                padding: 0.4rem 0.65rem;
+                font-size: 0.78rem;
             }
 
             .nav-links {
@@ -998,6 +1090,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="app-container">
@@ -1013,44 +1106,96 @@
                     <span class="brand-handle">@PERO1999ita</span>
                 </div>
             </div>
-            
+
             <nav class="nav-container">
                 <ul class="nav-links">
                     <li class="active"><a href="#hero">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                        <span>Home</span>
-                    </a></li>
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                            <span data-i18n="nav.home">Home</span>
+                        </a></li>
                     <li><a href="#skills">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-                        <span>Skills</span>
-                    </a></li>
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                            <span data-i18n="nav.skills">Skills</span>
+                        </a></li>
                     <li><a href="#projects">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                        <span>Projects</span>
-                    </a></li>
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z">
+                                </path>
+                            </svg>
+                            <span data-i18n="nav.projects">Projects</span>
+                        </a></li>
                     <li><a href="#stats">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                        <span>Stats</span>
-                    </a></li>
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            <span data-i18n="nav.stats">Stats</span>
+                        </a></li>
                     <li><a href="#experience">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                        <span>Experience</span>
-                    </a></li>
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                            <span data-i18n="nav.experience">Experience</span>
+                        </a></li>
                     <li><a href="#contact">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        <span>Contact</span>
-                    </a></li>
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span data-i18n="nav.contact">Contact</span>
+                        </a></li>
                 </ul>
             </nav>
-            
+
             <div class="sidebar-footer">
+                <div class="lang-switcher" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn" data-lang="it" aria-label="Italiano">IT</button>
+                    <button type="button" class="lang-btn" data-lang="es" aria-label="Español">ES</button>
+                    <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                </div>
                 <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
-                    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
                     <span class="theme-text">Dark Mode</span>
                 </button>
-                <a href="https://github.com/PERO1999ita" class="sidebar-social-link" target="_blank" rel="noopener noreferrer">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                <a href="https://github.com/PERO1999ita" class="sidebar-social-link" target="_blank"
+                    rel="noopener noreferrer">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                        </path>
+                    </svg>
                     <span>@PERO1999ita</span>
                 </a>
                 <div class="copyright">&copy; 2026 PERO1999</div>
@@ -1058,31 +1203,36 @@
         </aside>
 
         <main>
-            
+
             <section id="hero">
                 <div class="reveal">
                     <div class="hero-identity-tag">
                         <span class="brand-dot"></span>
-                        <span>Available for Systems &amp; Development</span>
+                        <span data-i18n="hero.tag">Available for Systems &amp; Development</span>
                         <span class="hero-handle-pill">@PERO1999ita</span>
                     </div>
-                    <h1>Hi, I'm <span>PERO1999</span></h1>
-                    <div class="role">SysAdmin & Software Developer</div>
-                    <p class="hero-desc">Passionate systems administrator and software developer specializing in high-performance server architectures, custom Minecraft network ecosystems (BedCraftMC), and modern web engineering. Dedicated to crafting resilient infrastructure, bespoke plugins, and seamless digital experiences.</p>
+                    <h1 data-i18n-html="hero.title">Hi, I'm <span>PERO1999</span></h1>
+                    <div class="role" data-i18n="hero.role">SysAdmin & Software Developer</div>
+                    <p class="hero-desc" data-i18n="hero.desc">Passionate systems administrator and software developer
+                        specializing in high-performance server architectures, custom Minecraft network ecosystems
+                        (BedCraftMC), and modern web engineering. Dedicated to crafting resilient infrastructure,
+                        bespoke plugins, and seamless digital experiences.</p>
                     <div class="social-container">
-                        <a href="https://discord.bedcraftmc.eu/" class="btn-social" target="_blank" rel="noopener noreferrer">Join Discord</a>
-                        <a href="https://github.com/PERO1999ita" class="btn-social secondary" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-                        <a href="#contact" class="btn-social outline">Contact Me</a>
+                        <a href="https://discord.bedcraftmc.eu/" class="btn-social" target="_blank"
+                            rel="noopener noreferrer" data-i18n="hero.btn.discord">Join Discord</a>
+                        <a href="https://github.com/PERO1999ita" class="btn-social secondary" target="_blank"
+                            rel="noopener noreferrer" data-i18n="hero.btn.github">GitHub Profile</a>
+                        <a href="#contact" class="btn-social outline" data-i18n="hero.btn.contact">Contact Me</a>
                     </div>
                 </div>
             </section>
 
             <section id="skills">
                 <div class="reveal">
-                    <h2 class="section-title">Expertise</h2>
-                    
+                    <h2 class="section-title" data-i18n="skills.title">Expertise</h2>
+
                     <div class="skills-category">
-                        <h3>Languages</h3>
+                        <h3 data-i18n="skills.cat.languages">Languages</h3>
                         <div class="skills-grid">
                             <span class="skill-tag">Java</span>
                             <span class="skill-tag">Kotlin</span>
@@ -1096,7 +1246,7 @@
                     </div>
 
                     <div class="skills-category">
-                        <h3>Backend & Systems</h3>
+                        <h3 data-i18n="skills.cat.backend">Backend & Systems</h3>
                         <div class="skills-grid">
                             <span class="skill-tag">Node.js</span>
                             <span class="skill-tag">Express</span>
@@ -1115,7 +1265,7 @@
                     </div>
 
                     <div class="skills-category">
-                        <h3>Tools</h3>
+                        <h3 data-i18n="skills.cat.tools">Tools</h3>
                         <div class="skills-grid">
                             <span class="skill-tag">Git</span>
                             <span class="skill-tag">Linux</span>
@@ -1132,79 +1282,143 @@
                 <div class="reveal">
                     <div class="section-header-box">
                         <div class="section-header-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z">
+                                </path>
                             </svg>
                         </div>
                         <div class="section-header-text">
-                            <h2>Featured Projects</h2>
-                            <p>Things I've built and shipped</p>
+                            <h2 data-i18n="projects.title">Featured Projects</h2>
+                            <p data-i18n="projects.subtitle">Things I've built and shipped</p>
                         </div>
                     </div>
 
-                    <div class="projects-grid">
-                        
-                        <article class="project-card">
-                            <div class="project-card-top">
-                                <div class="project-brand-group">
-                                    <img src="assets/bedcraft.png" alt="BedCraftMC" class="project-avatar-img">
-                                    <div class="project-title-box">
-                                        <h3>BedCraftMC</h3>
-                                        <div class="project-domain-sub">play.bedcraftmc.eu</div>
-                                    </div>
-                                </div>
-                                <div class="project-status-actions">
-                                    <span class="status-badge live">
-                                        <span class="dot"></span> Live
-                                    </span>
-                                    <a href="https://discord.bedcraftmc.eu/" class="ext-link-icon" target="_blank" rel="noopener noreferrer" aria-label="Visit BedCraftMC">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                            <polyline points="15 3 21 3 21 9"></polyline>
-                                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                            <p class="project-desc">A Minecraft Network with a focus on High Quality. Features a custom BedWars gamemode — built ground-up with Paper plugins, optimized for competitive play.</p>
-                            <div class="project-tags-row">
-                                <span class="proj-pill-tag">Java</span>
-                                <span class="proj-pill-tag">Paper API</span>
-                                <span class="proj-pill-tag">Spigot</span>
-                                <span class="proj-pill-tag">Bukkit</span>
-                            </div>
-                        </article>
+                    <div class="projects-category">
+                        <h3 class="projects-category-title" data-i18n="projects.cat.active">Projects</h3>
+                        <div class="projects-grid">
 
-                        <article class="project-card">
-                            <div class="project-card-top">
-                                <div class="project-brand-group">
-                                    <div class="project-avatar-icon">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                                            <line x1="8" y1="21" x2="16" y2="21"></line>
-                                            <line x1="12" y1="17" x2="12" y2="21"></line>
-                                        </svg>
+                            <article class="project-card">
+                                <div class="project-card-top">
+                                    <div class="project-brand-group">
+                                        <img src="assets/bedcraft.png" alt="BedCraftMC" class="project-avatar-img">
+                                        <div class="project-title-box">
+                                            <h3>BedCraftMC</h3>
+                                            <div class="project-domain-sub">play.bedcraftmc.eu</div>
+                                        </div>
                                     </div>
-                                    <div class="project-title-box">
-                                        <h3>Solarium Productions</h3>
-                                        <div class="project-domain-sub">Platform & Client Suite</div>
+                                    <div class="project-status-actions">
+                                        <span class="status-badge live">
+                                            <span class="dot"></span> <span data-i18n="projects.status.live">Live</span>
+                                        </span>
+                                        <a href="https://discord.bedcraftmc.eu/" class="ext-link-icon" target="_blank"
+                                            rel="noopener noreferrer" aria-label="Visit BedCraftMC">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                                                </path>
+                                                <polyline points="15 3 21 3 21 9"></polyline>
+                                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                                            </svg>
+                                        </a>
                                     </div>
                                 </div>
-                                <div class="project-status-actions">
-                                    <span class="status-badge dev">
-                                        <span class="dot"></span> In Dev
-                                    </span>
+                                <p class="project-desc" data-i18n-html="projects.bedcraft.desc">A Minecraft Network with
+                                    a focus on High Quality. Features a custom BedWars gamemode — built ground-up with
+                                    Paper plugins, optimized for competitive play. Alongside the game server, the
+                                    official website (<a href="https://bedcraftmc.gamer.gd/" target="_blank"
+                                        rel="noopener noreferrer">bedcraftmc.gamer.gd</a>)
+                                    is currently under construction.</p>
+                                <div class="project-tags-row">
+                                    <span class="proj-pill-tag">Java</span>
+                                    <span class="proj-pill-tag">Paper API</span>
+                                    <span class="proj-pill-tag">Spigot</span>
+                                    <span class="proj-pill-tag">Bukkit</span>
                                 </div>
-                            </div>
-                            <p class="project-desc">High-tier dedicated Minecraft client assets and platform adjustments including Solarium Client, SolarAnimations, and SolarMacros — built dynamically in close ecosystem partnership with BedCraft Plugins.</p>
-                            <div class="project-tags-row">
-                                <span class="proj-pill-tag">Java</span>
-                                <span class="proj-pill-tag">Kotlin</span>
-                                <span class="proj-pill-tag">Fabric</span>
-                                <span class="proj-pill-tag">Paper API</span>
-                            </div>
-                        </article>
+                            </article>
 
+                        </div>
+                    </div>
+
+                    <div class="projects-category">
+                        <h3 class="projects-category-title" data-i18n="projects.cat.dev">Projects in Development</h3>
+                        <div class="projects-grid">
+
+                            <article class="project-card">
+                                <div class="project-card-top">
+                                    <div class="project-brand-group">
+                                        <img src="assets/bedcraft.png" alt="BedCraftMC Website"
+                                            class="project-avatar-img">
+                                        <div class="project-title-box">
+                                            <h3 data-i18n="projects.bedcraftweb.title">BedCraftMC Website</h3>
+                                            <div class="project-domain-sub">bedcraftmc.gamer.gd</div>
+                                        </div>
+                                    </div>
+                                    <div class="project-status-actions">
+                                        <span class="status-badge dev">
+                                            <span class="dot"></span> <span data-i18n="projects.status.dev">In
+                                                Dev</span>
+                                        </span>
+                                        <a href="https://bedcraftmc.gamer.gd/" class="ext-link-icon" target="_blank"
+                                            rel="noopener noreferrer" aria-label="Visit BedCraftMC Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6">
+                                                </path>
+                                                <polyline points="15 3 21 3 21 9"></polyline>
+                                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <p class="project-desc" data-i18n="projects.bedcraftweb.desc">Official web portal for
+                                    the BedCraftMC network, currently under active development and construction
+                                    alongside the game server.</p>
+                                <div class="project-tags-row">
+                                    <span class="proj-pill-tag">PHP</span>
+                                    <span class="proj-pill-tag">HTML</span>
+                                    <span class="proj-pill-tag">CSS</span>
+                                    <span class="proj-pill-tag">JavaScript</span>
+                                </div>
+                            </article>
+
+                            <article class="project-card">
+                                <div class="project-card-top">
+                                    <div class="project-brand-group">
+                                        <div class="project-avatar-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                                            </svg>
+                                        </div>
+                                        <div class="project-title-box">
+                                            <h3>Solarium Productions</h3>
+                                            <div class="project-domain-sub" data-i18n="projects.solarium.sub">Platform &
+                                                Client Suite</div>
+                                        </div>
+                                    </div>
+                                    <div class="project-status-actions">
+                                        <span class="status-badge dev">
+                                            <span class="dot"></span> <span data-i18n="projects.status.dev">In
+                                                Dev</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="project-desc" data-i18n="projects.solarium.desc">High-tier dedicated Minecraft
+                                    client assets and platform adjustments including Solarium Client, SolarAnimations,
+                                    and SolarMacros — built dynamically in close ecosystem partnership with BedCraft
+                                    Plugins.</p>
+                                <div class="project-tags-row">
+                                    <span class="proj-pill-tag">Java</span>
+                                    <span class="proj-pill-tag">Kotlin</span>
+                                    <span class="proj-pill-tag">Fabric</span>
+                                    <span class="proj-pill-tag">Paper API</span>
+                                </div>
+                            </article>
+
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1213,34 +1427,35 @@
                 <div class="reveal">
                     <div class="section-header-box">
                         <div class="section-header-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="18" y1="20" x2="18" y2="10"></line>
                                 <line x1="12" y1="20" x2="12" y2="4"></line>
                                 <line x1="6" y1="20" x2="6" y2="14"></line>
                             </svg>
                         </div>
                         <div class="section-header-text">
-                            <h2>GitHub Stats</h2>
-                            <p>Live numbers from the GitHub API</p>
+                            <h2 data-i18n="stats.title">GitHub Stats</h2>
+                            <p data-i18n="stats.subtitle">Live numbers from the GitHub API</p>
                         </div>
                     </div>
 
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="stat-number" id="stat-repos">3</div>
-                            <div class="stat-label">Public Repos</div>
+                            <div class="stat-label" data-i18n="stats.repos">Public Repos</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-number" id="stat-stars">0</div>
-                            <div class="stat-label">Stars Earned</div>
+                            <div class="stat-label" data-i18n="stats.stars">Stars Earned</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-number" id="stat-followers">3</div>
-                            <div class="stat-label">Followers</div>
+                            <div class="stat-label" data-i18n="stats.followers">Followers</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-number" id="stat-following">4</div>
-                            <div class="stat-label">Following</div>
+                            <div class="stat-label" data-i18n="stats.following">Following</div>
                         </div>
                     </div>
                 </div>
@@ -1248,30 +1463,35 @@
 
             <section id="experience">
                 <div class="reveal">
-                    <h2 class="section-title">Staff Experience</h2>
+                    <h2 class="section-title" data-i18n="exp.title">Staff Experience</h2>
                     <div class="timeline">
-                        
+
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
-                            <div class="timeline-date">April 2025 — Present</div>
-                            <div class="timeline-role">Owner & Developer</div>
+                            <div class="timeline-date" data-i18n="exp.bedcraft.date">April 2025 — Present</div>
+                            <div class="timeline-role" data-i18n="exp.bedcraft.role">Owner & Developer</div>
                             <div class="timeline-company">BedCraftMC (play.bedcraftmc.eu)</div>
                             <div class="timeline-desc">
-                                Core architecture design and development for a premium Minecraft infrastructure layout.
+                                <span data-i18n="exp.bedcraft.summary">Core architecture design and development for a
+                                    premium Minecraft infrastructure layout.</span>
                                 <ul>
-                                    <li>Architected and implemented production-tier custom Plugins to enhance individual user experiences.</li>
-                                    <li>Actively leading expansion vectors to branch the BedCraftMC ecosystem into scaling secondary service divisions.</li>
+                                    <li data-i18n="exp.bedcraft.li1">Architected and implemented production-tier custom
+                                        Plugins to enhance individual user experiences.</li>
+                                    <li data-i18n="exp.bedcraft.li2">Actively leading expansion vectors to branch the
+                                        BedCraftMC ecosystem into scaling secondary service divisions.</li>
                                 </ul>
                             </div>
                         </div>
 
                         <div class="timeline-item">
                             <div class="timeline-dot"></div>
-                            <div class="timeline-date">January 2023 — April 2025</div>
-                            <div class="timeline-role">Former Owner</div>
+                            <div class="timeline-date" data-i18n="exp.lunar.date">January 2023 — April 2025</div>
+                            <div class="timeline-role" data-i18n="exp.lunar.role">Former Owner</div>
                             <div class="timeline-company">LunarMC (play.lunarmc.it)</div>
-                            <div class="timeline-desc">
-                                Established and managed system processes beginning in early 2023. Successfully managed systems lifecycle up until intentional termination, actively migrating community pillars over to the BedCraftMC infrastructure matrix.
+                            <div class="timeline-desc" data-i18n="exp.lunar.desc">
+                                Established and managed system processes beginning in early 2023. Successfully managed
+                                systems lifecycle up until intentional termination, actively migrating community pillars
+                                over to the BedCraftMC infrastructure matrix.
                             </div>
                         </div>
 
@@ -1283,22 +1503,25 @@
                 <div class="reveal">
                     <div class="section-header-box">
                         <div class="section-header-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                             </svg>
                         </div>
                         <div class="section-header-text">
-                            <h2>Get In Touch</h2>
-                            <p>Have an infrastructure challenge, custom Minecraft plugin request, or development opportunity?</p>
+                            <h2 data-i18n="contact.title">Get In Touch</h2>
+                            <p data-i18n="contact.subtitle">Have an infrastructure challenge, custom Minecraft plugin
+                                request, or development opportunity?</p>
                         </div>
                     </div>
 
                     <div class="contact-grid">
-                        
+
                         <article class="contact-card">
                             <div class="contact-card-top">
                                 <div class="contact-card-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                                         <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                                     </svg>
@@ -1309,12 +1532,21 @@
                                 </div>
                             </div>
                             <div class="contact-card-body">
-                                <p>Connect on Discord with <strong>PERO1999</strong> (<code>pero1999</code>). Official BedCraftMC network: <a href="https://discord.bedcraftmc.eu/" target="_blank" rel="noopener noreferrer">discord.bedcraftmc.eu</a>. <em>Note: No support in DMs for play.bedcraftmc.eu &mdash; please open a ticket!</em></p>
+                                <p data-i18n-html="contact.discord.body">Connect on Discord with
+                                    <strong>PERO1999</strong> (<code>pero1999</code>). Official BedCraftMC network: <a
+                                        href="https://discord.bedcraftmc.eu/" target="_blank"
+                                        rel="noopener noreferrer">discord.bedcraftmc.eu</a>. <em>Note: No support in DMs
+                                        for play.bedcraftmc.eu &mdash; please open a ticket!</em></p>
                             </div>
                             <div class="contact-card-action">
-                                <a href="https://discord.bedcraftmc.eu/" class="btn-contact-action" target="_blank" rel="noopener noreferrer">
-                                    <span>Join Discord Hub</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                <a href="https://discord.bedcraftmc.eu/" class="btn-contact-action" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <span data-i18n="contact.discord.btn">Join Discord Hub</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
                                 </a>
                             </div>
                         </article>
@@ -1322,22 +1554,33 @@
                         <article class="contact-card">
                             <div class="contact-card-top">
                                 <div class="contact-card-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                        </path>
                                     </svg>
                                 </div>
                                 <div class="contact-card-info">
-                                    <h3>GitHub Collaboration</h3>
-                                    <div class="contact-sub">Repositories &amp; Issues</div>
+                                    <h3 data-i18n="contact.github.title">GitHub Collaboration</h3>
+                                    <div class="contact-sub" data-i18n="contact.github.sub">Repositories &amp; Issues
+                                    </div>
                                 </div>
                             </div>
                             <div class="contact-card-body">
-                                <p>Explore repositories, submit issues, or initiate collaboration on active open source projects via GitHub handle <strong>@PERO1999ita</strong>.</p>
+                                <p data-i18n-html="contact.github.body">Explore repositories, submit issues, or initiate
+                                    collaboration on active open source projects via GitHub handle
+                                    <strong>@PERO1999ita</strong>.</p>
                             </div>
                             <div class="contact-card-action">
-                                <a href="https://github.com/PERO1999ita" class="btn-contact-action" target="_blank" rel="noopener noreferrer">
-                                    <span>Visit GitHub Profile</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                <a href="https://github.com/PERO1999ita" class="btn-contact-action" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <span data-i18n="contact.github.btn">Visit GitHub Profile</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
                                 </a>
                             </div>
                         </article>
@@ -1345,7 +1588,8 @@
                         <article class="contact-card">
                             <div class="contact-card-top">
                                 <div class="contact-card-icon">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
                                         <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
                                         <line x1="6" y1="6" x2="6.01" y2="6"></line>
@@ -1353,17 +1597,24 @@
                                     </svg>
                                 </div>
                                 <div class="contact-card-info">
-                                    <h3>Systems &amp; Consulting</h3>
-                                    <div class="contact-sub">Inquiries &amp; Architecture</div>
+                                    <h3 data-i18n="contact.consulting.title">Systems &amp; Consulting</h3>
+                                    <div class="contact-sub" data-i18n="contact.consulting.sub">Inquiries &amp;
+                                        Architecture</div>
                                 </div>
                             </div>
                             <div class="contact-card-body">
-                                <p>Available for Linux server administration, network performance profiling, and Spigot/Paper architecture consultation.</p>
+                                <p data-i18n="contact.consulting.body">Available for Linux server administration,
+                                    network performance profiling, and Spigot/Paper architecture consultation.</p>
                             </div>
                             <div class="contact-card-action">
-                                <a href="https://discord.bedcraftmc.eu/" class="btn-contact-action" target="_blank" rel="noopener noreferrer">
-                                    <span>Send Inquiry</span>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                <a href="https://discord.bedcraftmc.eu/" class="btn-contact-action" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <span data-i18n="contact.consulting.btn">Send Inquiry</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
                                 </a>
                             </div>
                         </article>
@@ -1377,10 +1628,10 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            
+
             // 1. SCROLL-DRIVEN REVEAL ANIMATIONS (Intersection Observer)
             const revealElements = document.querySelectorAll('.reveal');
-            
+
             const revealObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -1408,7 +1659,7 @@
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         const activeId = entry.target.getAttribute('id');
-                        
+
                         navItems.forEach(item => {
                             const link = item.querySelector('a');
                             if (link.getAttribute('href') === `#${activeId}`) {
@@ -1423,20 +1674,255 @@
 
             sections.forEach(section => navObserver.observe(section));
 
-            // 3. THEME TOGGLE CONTROLLER
+            // 3. LANGUAGE CONTROLLER (IT / ES / EN)
+            const translations = {
+                en: {
+                    'meta.title': 'PERO1999 | SysAdmin & Software Developer',
+                    'meta.description': 'Official personal portfolio of PERO1999 - SysAdmin & Software Developer. Server architecture, Minecraft network ecosystems (BedCraftMC), and modern web engineering.',
+                    'nav.home': 'Home',
+                    'nav.skills': 'Skills',
+                    'nav.projects': 'Projects',
+                    'nav.stats': 'Stats',
+                    'nav.experience': 'Experience',
+                    'nav.contact': 'Contact',
+                    'theme.dark': 'Dark Mode',
+                    'theme.light': 'Light Mode',
+                    'hero.tag': 'Available for Systems & Development',
+                    'hero.title': "Hi, I'm <span>PERO1999</span>",
+                    'hero.role': 'SysAdmin & Software Developer',
+                    'hero.desc': 'Passionate systems administrator and software developer specializing in high-performance server architectures, custom Minecraft network ecosystems (BedCraftMC), and modern web engineering. Dedicated to crafting resilient infrastructure, bespoke plugins, and seamless digital experiences.',
+                    'hero.btn.discord': 'Join Discord',
+                    'hero.btn.github': 'GitHub Profile',
+                    'hero.btn.contact': 'Contact Me',
+                    'skills.title': 'Expertise',
+                    'skills.cat.languages': 'Languages',
+                    'skills.cat.backend': 'Backend & Systems',
+                    'skills.cat.tools': 'Tools',
+                    'projects.title': 'Featured Projects',
+                    'projects.subtitle': "Things I've built and shipped",
+                    'projects.cat.active': 'Projects',
+                    'projects.cat.dev': 'Projects in Development',
+                    'projects.status.live': 'Live',
+                    'projects.status.dev': 'In Dev',
+                    'projects.bedcraft.desc': 'A Minecraft Network with a focus on High Quality. Features a custom BedWars gamemode — built ground-up with Paper plugins, optimized for competitive play. Alongside the game server, the official website (<a href="https://bedcraftmc.gamer.gd/" target="_blank" rel="noopener noreferrer">bedcraftmc.gamer.gd</a>) is currently under construction.',
+                    'projects.bedcraftweb.title': 'BedCraftMC Website',
+                    'projects.bedcraftweb.desc': 'Official web portal for the BedCraftMC network, currently under active development and construction alongside the game server.',
+                    'projects.solarium.sub': 'Platform & Client Suite',
+                    'projects.solarium.desc': 'High-tier dedicated Minecraft client assets and platform adjustments including Solarium Client, SolarAnimations, and SolarMacros — built dynamically in close ecosystem partnership with BedCraft Plugins.',
+                    'stats.title': 'GitHub Stats',
+                    'stats.subtitle': 'Live numbers from the GitHub API',
+                    'stats.repos': 'Public Repos',
+                    'stats.stars': 'Stars Earned',
+                    'stats.followers': 'Followers',
+                    'stats.following': 'Following',
+                    'exp.title': 'Staff Experience',
+                    'exp.bedcraft.date': 'April 2025 — Present',
+                    'exp.bedcraft.role': 'Owner & Developer',
+                    'exp.bedcraft.summary': 'Core architecture design and development for a premium Minecraft infrastructure layout.',
+                    'exp.bedcraft.li1': 'Architected and implemented production-tier custom Plugins to enhance individual user experiences.',
+                    'exp.bedcraft.li2': 'Actively leading expansion vectors to branch the BedCraftMC ecosystem into scaling secondary service divisions.',
+                    'exp.lunar.date': 'January 2023 — April 2025',
+                    'exp.lunar.role': 'Former Owner',
+                    'exp.lunar.desc': 'Established and managed system processes beginning in early 2023. Successfully managed systems lifecycle up until intentional termination, actively migrating community pillars over to the BedCraftMC infrastructure matrix.',
+                    'contact.title': 'Get In Touch',
+                    'contact.subtitle': 'Have an infrastructure challenge, custom Minecraft plugin request, or development opportunity?',
+                    'contact.discord.body': 'Connect on Discord with <strong>PERO1999</strong> (<code>pero1999</code>). Official BedCraftMC network: <a href="https://discord.bedcraftmc.eu/" target="_blank" rel="noopener noreferrer">discord.bedcraftmc.eu</a>. <em>Note: No support in DMs for play.bedcraftmc.eu &mdash; please open a ticket!</em>',
+                    'contact.discord.btn': 'Join Discord Hub',
+                    'contact.github.title': 'GitHub Collaboration',
+                    'contact.github.sub': 'Repositories & Issues',
+                    'contact.github.body': 'Explore repositories, submit issues, or initiate collaboration on active open source projects via GitHub handle <strong>@PERO1999ita</strong>.',
+                    'contact.github.btn': 'Visit GitHub Profile',
+                    'contact.consulting.title': 'Systems & Consulting',
+                    'contact.consulting.sub': 'Inquiries & Architecture',
+                    'contact.consulting.body': 'Available for Linux server administration, network performance profiling, and Spigot/Paper architecture consultation.',
+                    'contact.consulting.btn': 'Send Inquiry'
+                },
+                it: {
+                    'meta.title': 'PERO1999 | SysAdmin & Sviluppatore Software',
+                    'meta.description': 'Portfolio personale ufficiale di PERO1999 - SysAdmin e Sviluppatore Software. Architetture server, ecosistemi network Minecraft (BedCraftMC) e ingegneria web moderna.',
+                    'nav.home': 'Home',
+                    'nav.skills': 'Competenze',
+                    'nav.projects': 'Progetti',
+                    'nav.stats': 'Statistiche',
+                    'nav.experience': 'Esperienza',
+                    'nav.contact': 'Contatti',
+                    'theme.dark': 'Tema Scuro',
+                    'theme.light': 'Tema Chiaro',
+                    'hero.tag': 'Disponibile per Sistemi & Sviluppo',
+                    'hero.title': 'Ciao, sono <span>PERO1999</span>',
+                    'hero.role': 'SysAdmin & Sviluppatore Software',
+                    'hero.desc': 'Amministratore di sistema e sviluppatore software appassionato, specializzato in architetture server ad alte prestazioni, ecosistemi network Minecraft personalizzati (BedCraftMC) e ingegneria web moderna. Dedito alla creazione di infrastrutture resilienti, plugin su misura ed esperienze digitali fluide.',
+                    'hero.btn.discord': 'Entra su Discord',
+                    'hero.btn.github': 'Profilo GitHub',
+                    'hero.btn.contact': 'Contattami',
+                    'skills.title': 'Competenze',
+                    'skills.cat.languages': 'Linguaggi',
+                    'skills.cat.backend': 'Backend & Sistemi',
+                    'skills.cat.tools': 'Strumenti',
+                    'projects.title': 'Progetti in Evidenza',
+                    'projects.subtitle': 'Cosa ho progettato e realizzato',
+                    'projects.cat.active': 'Progetti',
+                    'projects.cat.dev': 'Progetti in Sviluppo',
+                    'projects.status.live': 'Attivo',
+                    'projects.status.dev': 'In Sviluppo',
+                    'projects.bedcraft.desc': "Un Network Minecraft focalizzato sull'alta qualità. Include una modalità BedWars personalizzata — sviluppata da zero con plugin Paper, ottimizzata per il gioco competitivo. Oltre al server di gioco, sto sviluppando anche il sito web ufficiale (<a href=\"https://bedcraftmc.gamer.gd/\" target=\"_blank\" rel=\"noopener noreferrer\">bedcraftmc.gamer.gd</a>), attualmente in costruzione.",
+                    'projects.bedcraftweb.title': 'Sito Web BedCraftMC',
+                    'projects.bedcraftweb.desc': 'Portale web ufficiale per il network BedCraftMC, attualmente in costruzione e sviluppo attivo insieme al server di gioco.',
+                    'projects.solarium.sub': 'Piattaforma & Suite Client',
+                    'projects.solarium.desc': "Asset client Minecraft dedicati di alto livello e ottimizzazioni di piattaforma tra cui Solarium Client, SolarAnimations e SolarMacros — sviluppati in stretta sinergia con l'ecosistema BedCraft Plugins.",
+                    'stats.title': 'Statistiche GitHub',
+                    'stats.subtitle': 'Numeri in tempo reale dalle API di GitHub',
+                    'stats.repos': 'Repo Pubbliche',
+                    'stats.stars': 'Stelle Ricevute',
+                    'stats.followers': 'Follower',
+                    'stats.following': 'Seguiti',
+                    'exp.title': 'Esperienza Staff',
+                    'exp.bedcraft.date': 'Aprile 2025 — Presente',
+                    'exp.bedcraft.role': 'Owner & Sviluppatore',
+                    'exp.bedcraft.summary': "Progettazione dell'architettura core e sviluppo per un'infrastruttura Minecraft premium.",
+                    'exp.bedcraft.li1': "Progettati e implementati plugin personalizzati di livello production per migliorare l'esperienza utente.",
+                    'exp.bedcraft.li2': "Guida attiva dell'espansione dell'ecosistema BedCraftMC verso nuove divisioni di servizi scalabili.",
+                    'exp.lunar.date': 'Gennaio 2023 — Aprile 2025',
+                    'exp.lunar.role': 'Ex Owner',
+                    'exp.lunar.desc': "Avvio e gestione dei processi di sistema dall'inizio del 2023. Gestione completa del ciclo di vita dei sistemi fino alla chiusura pianificata, migrando attivamente i pilastri della community sull'infrastruttura BedCraftMC.",
+                    'contact.title': 'Contattami',
+                    'contact.subtitle': "Hai una sfida infrastrutturale, una richiesta per un plugin Minecraft o un'opportunità di sviluppo?",
+                    'contact.discord.body': 'Contattami su Discord come <strong>PERO1999</strong> (<code>pero1999</code>). Network ufficiale BedCraftMC: <a href="https://discord.bedcraftmc.eu/" target="_blank" rel="noopener noreferrer">discord.bedcraftmc.eu</a>. <em>Nota: Nessun supporto in DM per play.bedcraftmc.eu &mdash; apri un ticket!</em>',
+                    'contact.discord.btn': 'Entra su Discord',
+                    'contact.github.title': 'Collaborazione GitHub',
+                    'contact.github.sub': 'Repository & Issue',
+                    'contact.github.body': 'Esplora le repository, segnala issue o avvia una collaborazione sui progetti open source attivi tramite il profilo GitHub <strong>@PERO1999ita</strong>.',
+                    'contact.github.btn': 'Visita Profilo GitHub',
+                    'contact.consulting.title': 'Sistemi & Consulenza',
+                    'contact.consulting.sub': 'Richieste & Architettura',
+                    'contact.consulting.body': 'Disponibile per amministrazione server Linux, profilazione prestazioni di rete e consulenza su architetture Spigot/Paper.',
+                    'contact.consulting.btn': 'Invia Richiesta'
+                },
+                es: {
+                    'meta.title': 'PERO1999 | SysAdmin y Desarrollador de Software',
+                    'meta.description': 'Portafolio personal oficial de PERO1999 - SysAdmin y Desarrollador de Software. Arquitectura de servidores, ecosistemas de redes Minecraft (BedCraftMC) e ingeniería web moderna.',
+                    'nav.home': 'Inicio',
+                    'nav.skills': 'Habilidades',
+                    'nav.projects': 'Proyectos',
+                    'nav.stats': 'Estadísticas',
+                    'nav.experience': 'Experiencia',
+                    'nav.contact': 'Contacto',
+                    'theme.dark': 'Modo Oscuro',
+                    'theme.light': 'Modo Claro',
+                    'hero.tag': 'Disponible para Sistemas y Desarrollo',
+                    'hero.title': 'Hola, soy <span>PERO1999</span>',
+                    'hero.role': 'SysAdmin y Desarrollador de Software',
+                    'hero.desc': 'Administrador de sistemas y desarrollador de software apasionado, especializado en arquitecturas de servidores de alto rendimiento, ecosistemas personalizados de redes Minecraft (BedCraftMC) e ingeniería web moderna. Dedicado a crear infraestructuras resilientes, plugins a medida y experiencias digitales fluidas.',
+                    'hero.btn.discord': 'Únete a Discord',
+                    'hero.btn.github': 'Perfil de GitHub',
+                    'hero.btn.contact': 'Contáctame',
+                    'skills.title': 'Especialidades',
+                    'skills.cat.languages': 'Lenguajes',
+                    'skills.cat.backend': 'Backend y Sistemas',
+                    'skills.cat.tools': 'Herramientas',
+                    'projects.title': 'Proyectos Destacados',
+                    'projects.subtitle': 'Lo que he construido y lanzado',
+                    'projects.cat.active': 'Proyectos',
+                    'projects.cat.dev': 'Proyectos en Desarrollo',
+                    'projects.status.live': 'Activo',
+                    'projects.status.dev': 'En Desarrollo',
+                    'projects.bedcraft.desc': 'Una red de Minecraft enfocada en la alta calidad. Incluye un modo de juego BedWars personalizado — desarrollado desde cero con plugins Paper, optimizado para el juego competitivo. Además del servidor de juego, el sitio web oficial (<a href="https://bedcraftmc.gamer.gd/" target="_blank" rel="noopener noreferrer">bedcraftmc.gamer.gd</a>) está actualmente en construcción.',
+                    'projects.bedcraftweb.title': 'Sitio Web BedCraftMC',
+                    'projects.bedcraftweb.desc': 'Portal web oficial para la red BedCraftMC, actualmente en construcción y desarrollo activo junto al servidor de juego.',
+                    'projects.solarium.sub': 'Plataforma y Suite de Cliente',
+                    'projects.solarium.desc': 'Recursos dedicados de cliente Minecraft de alto nivel y ajustes de plataforma, incluyendo Solarium Client, SolarAnimations y SolarMacros — desarrollados en estrecha sinergia con el ecosistema BedCraft Plugins.',
+                    'stats.title': 'Estadísticas de GitHub',
+                    'stats.subtitle': 'Datos en tiempo real desde la API de GitHub',
+                    'stats.repos': 'Repos Públicos',
+                    'stats.stars': 'Estrellas',
+                    'stats.followers': 'Seguidores',
+                    'stats.following': 'Siguiendo',
+                    'exp.title': 'Experiencia Staff',
+                    'exp.bedcraft.date': 'Abril 2025 — Presente',
+                    'exp.bedcraft.role': 'Propietario y Desarrollador',
+                    'exp.bedcraft.summary': 'Diseño de arquitectura central y desarrollo para una infraestructura Minecraft premium.',
+                    'exp.bedcraft.li1': 'Diseñados e implementados plugins personalizados de nivel de producción para mejorar la experiencia del usuario.',
+                    'exp.bedcraft.li2': 'Liderazgo activo en la expansión del ecosistema BedCraftMC hacia nuevas divisiones de servicios escalables.',
+                    'exp.lunar.date': 'Enero 2023 — Abril 2025',
+                    'exp.lunar.role': 'Ex Propietario',
+                    'exp.lunar.desc': 'Establecimiento y gestión de procesos de sistemas desde principios de 2023. Gestión exitosa del ciclo de vida hasta su cierre planificado, migrando activamente los pilares de la comunidad a la infraestructura de BedCraftMC.',
+                    'contact.title': 'Ponte en Contacto',
+                    'contact.subtitle': '¿Tienes un reto de infraestructura, una solicitud de plugin personalizado de Minecraft o una oportunidad de desarrollo?',
+                    'contact.discord.body': 'Conéctate en Discord con <strong>PERO1999</strong> (<code>pero1999</code>). Red oficial de BedCraftMC: <a href="https://discord.bedcraftmc.eu/" target="_blank" rel="noopener noreferrer">discord.bedcraftmc.eu</a>. <em>Nota: No hay soporte por MD para play.bedcraftmc.eu &mdash; ¡por favor abre un ticket!</em>',
+                    'contact.discord.btn': 'Unirse a Discord',
+                    'contact.github.title': 'Colaboración en GitHub',
+                    'contact.github.sub': 'Repositorios e Issues',
+                    'contact.github.body': 'Explora repositorios, reporta issues o inicia una colaboración en proyectos open source activos a través de GitHub <strong>@PERO1999ita</strong>.',
+                    'contact.github.btn': 'Visitar Perfil GitHub',
+                    'contact.consulting.title': 'Sistemas y Consultoría',
+                    'contact.consulting.sub': 'Consultas y Arquitectura',
+                    'contact.consulting.body': 'Disponible para administración de servidores Linux, análisis de rendimiento de red y consultoría de arquitectura Spigot/Paper.',
+                    'contact.consulting.btn': 'Enviar Consulta'
+                }
+            };
+
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const metaDescEl = document.querySelector('meta[name="description"]');
+            let currentLang = 'en';
+
+            const updateThemeLabel = (theme) => {
+                if (!themeText) return;
+                const dict = translations[currentLang] || translations.en;
+                themeText.textContent = theme === 'dark' ? dict['theme.dark'] : dict['theme.light'];
+            };
+
+            const applyLanguage = (lang) => {
+                const targetLang = translations[lang] ? lang : 'en';
+                currentLang = targetLang;
+                const dict = translations[targetLang];
+
+                document.documentElement.setAttribute('lang', targetLang);
+                localStorage.setItem('lang', targetLang);
+                document.title = dict['meta.title'];
+                if (metaDescEl) metaDescEl.setAttribute('content', dict['meta.description']);
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key] !== undefined) el.textContent = dict[key];
+                });
+
+                document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-html');
+                    if (dict[key] !== undefined) el.innerHTML = dict[key];
+                });
+
+                langButtons.forEach(btn => {
+                    const isActive = btn.getAttribute('data-lang') === targetLang;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-pressed', String(isActive));
+                });
+
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+                updateThemeLabel(currentTheme);
+            };
+
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    applyLanguage(btn.getAttribute('data-lang'));
+                });
+            });
+
+            // 4. THEME TOGGLE CONTROLLER
             const themeToggleBtn = document.getElementById('theme-toggle');
             const themeText = themeToggleBtn ? themeToggleBtn.querySelector('.theme-text') : null;
 
             const applyTheme = (theme) => {
                 document.documentElement.setAttribute('data-theme', theme);
                 localStorage.setItem('theme', theme);
-                if (themeText) {
-                    themeText.textContent = theme === 'dark' ? 'Dark Mode' : 'Light Mode';
-                }
+                updateThemeLabel(theme);
             };
 
             const savedTheme = localStorage.getItem('theme') || 'dark';
             applyTheme(savedTheme);
+
+            const browserLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+            const savedLang = localStorage.getItem('lang') || (translations[browserLang] ? browserLang : 'en');
+            applyLanguage(savedLang);
 
             if (themeToggleBtn) {
                 themeToggleBtn.addEventListener('click', () => {
@@ -1446,7 +1932,7 @@
                 });
             }
 
-            // 4. GITHUB LIVE STATS
+            // 5. GITHUB LIVE STATS
             const fetchGitHubStats = async () => {
                 try {
                     const res = await fetch('https://api.github.com/users/PERO1999ita');
@@ -1467,4 +1953,5 @@
         });
     </script>
 </body>
+
 </html>
